@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LWS导航页</title>
+    <meta name="description" content="LWSNB 个人站点导航：博客、邮箱、影视、图床，以及 Cloudflare 优选 IP、GitHub 加速、订阅转换等自建工具。">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -52,6 +52,19 @@
             transform: scale(1.03);
             box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
         }
+        /* 工具卡片：比站点卡片低调，半透明玻璃感 */
+        .tool-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(6px);
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        .tool-card:hover {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 18px 30px -12px rgb(0 0 0 / 0.45);
+        }
     </style>
 </head>
 <body class="min-h-screen text-white font-sans">
@@ -64,7 +77,7 @@
             <h1 class="text-5xl font-bold tracking-tighter mb-3">LWSNB</h1>
             <p class="text-3xl font-medium text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 to-cyan-300">我的个人站点</p>
             <div class="mt-6 max-w-md mx-auto text-slate-300 leading-relaxed">
-                我的博客 · 邮箱 · 影视 · 图床 一键直达<br>
+                博客 · 邮箱 · 影视 · 图床 · 自建工具 一键直达<br>
                 <span class="text-amber-400 font-medium">仅限个人使用 禁止商业牟利！</span>
             </div>
         </div>
@@ -75,36 +88,107 @@
                 <span>🏠</span> 我的个人站点
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- 我的博客 -->
-                <a href="https://www.lwsnb.dpdns.org/" target="_blank" 
+                <!-- 我的博客（域名更新到 eu.cc） -->
+                <a href="https://www.lwsnb.eu.cc/" target="_blank" rel="noopener"
                    class="my-site block p-8 rounded-3xl text-center shadow-2xl">
                     <div class="text-5xl mb-4">📝</div>
                     <div class="text-2xl font-bold">我的博客</div>
-                    <div class="text-sm mt-2 opacity-80">www.lwsnb.dpdns.org</div>
+                    <div class="text-sm mt-2 opacity-80">www.lwsnb.eu.cc</div>
                 </a>
-                
+
                 <!-- 我的邮箱 -->
-                <a href="https://email.lwsnb.dpdns.org/" target="_blank" 
+                <a href="https://email.lwsnb.dpdns.org/" target="_blank" rel="noopener"
                    class="my-site block p-8 rounded-3xl text-center shadow-2xl">
                     <div class="text-5xl mb-4">✉️</div>
                     <div class="text-2xl font-bold">我的邮箱</div>
                     <div class="text-sm mt-2 opacity-80">email.lwsnb.dpdns.org</div>
                 </a>
-                
+
                 <!-- 我的影视 -->
-                <a href="https://movie.lwsnb.dpdns.org/" target="_blank" 
+                <a href="https://movie.lwsnb.dpdns.org/" target="_blank" rel="noopener"
                    class="my-site block p-8 rounded-3xl text-center shadow-2xl">
                     <div class="text-5xl mb-4">🎬</div>
                     <div class="text-2xl font-bold">我的影视</div>
                     <div class="text-sm mt-2 opacity-80">movie.lwsnb.dpdns.org</div>
                 </a>
 
-                <!-- 新增：我的图床 -->
-                <a href="https://img.lwsnb.dpdns.org/" target="_blank" 
+                <!-- 我的图床 -->
+                <a href="https://img.lwsnb.dpdns.org/" target="_blank" rel="noopener"
                    class="my-site block p-8 rounded-3xl text-center shadow-2xl">
                     <div class="text-5xl mb-4">🖼️</div>
                     <div class="text-2xl font-bold">我的图床</div>
                     <div class="text-sm mt-2 opacity-80">img.lwsnb.dpdns.org</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 自建工具 -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-6 text-sky-400 flex items-center justify-center gap-3">
+                <span>🧰</span> 自建工具
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <a href="https://agentdock.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🤖</div>
+                    <div class="font-semibold text-sm">AgentDock</div>
+                    <div class="text-[11px] mt-1 text-slate-400">AI 对话工作台</div>
+                </a>
+
+                <a href="https://cfip.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <div class="font-semibold text-sm">CFIP 优选</div>
+                    <div class="text-[11px] mt-1 text-slate-400">优选 IP 检测</div>
+                </a>
+
+                <a href="https://cftest.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🧪</div>
+                    <div class="font-semibold text-sm">IP 批量测试</div>
+                    <div class="text-[11px] mt-1 text-slate-400">延迟与丢包</div>
+                </a>
+
+                <a href="https://gh.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <div class="font-semibold text-sm">GitHub 加速</div>
+                    <div class="text-[11px] mt-1 text-slate-400">文件加速下载</div>
+                </a>
+
+                <a href="https://ip.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🌐</div>
+                    <div class="font-semibold text-sm">IP 查询</div>
+                    <div class="text-[11px] mt-1 text-slate-400">网络诊断</div>
+                </a>
+
+                <a href="https://speedtest.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">📊</div>
+                    <div class="font-semibold text-sm">网络测速</div>
+                    <div class="text-[11px] mt-1 text-slate-400">上下行带宽</div>
+                </a>
+
+                <a href="https://sub.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🛠️</div>
+                    <div class="font-semibold text-sm">订阅生成</div>
+                    <div class="text-[11px] mt-1 text-slate-400">优选订阅生成器</div>
+                </a>
+
+                <a href="https://subapi.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🔄</div>
+                    <div class="font-semibold text-sm">订阅转换</div>
+                    <div class="text-[11px] mt-1 text-slate-400">链接格式互转</div>
+                </a>
+
+                <a href="https://astro.lwsnb.eu.cc/" target="_blank" rel="noopener"
+                   class="tool-card card block p-5 rounded-2xl text-center">
+                    <div class="text-3xl mb-2">🌟</div>
+                    <div class="font-semibold text-sm">Astro 博客</div>
+                    <div class="text-[11px] mt-1 text-slate-400">试验站点</div>
                 </a>
             </div>
         </div>

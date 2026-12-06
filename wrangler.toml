@@ -1,0 +1,12 @@
+name = "dh"
+compatibility_date = "2026-09-01"
+workers_dev = true
+
+# custom domain 必须写在 [assets] 之前，否则会被当成 assets 的非法字段
+routes = [
+  { pattern = "lwsnb.dpdns.org", custom_domain = true }
+]
+
+[assets]
+directory = "./"
+not_found_handling = "none"
